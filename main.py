@@ -46,18 +46,16 @@ def ev(sd):
   p=B[i]
   if not p:continue
   tot+=1;a=A(p);adv=R[i] if p>0 else 7-R[i]
-  v=100+ADV[adv]+CB[i] if a==1 else 175+CB[i];mb=0
-  for d in dr(p):
-   n=ST[i][d];l=JP[i][d];mb+=(n>=0 and B[n]==0)+2*(l>=0 and B[n]*p<0 and B[l]==0)
-  sg=p//a;s+=sg*(v+3*mb);mat+=sg*(100 if a==1 else 175)
+  v=100+ADV[adv]+CB[i] if a==1 else 165+CB[i];mb=0
+  for d in dr(p):mb+=ST[i][d]>=0 and B[ST[i][d]]==0
+  sg=p//a;s+=sg*(v+3*mb);mat+=sg*(100 if a==1 else 165)
  return (s+mat*(24-tot)//16)*sd
 def od(ms,ttm):
  def sc(m):
   s=HS[m[0]][m[-1]]+1000000*(m==ttm)
   for a,b in zip(m,m[1:]):
    if A(R[b]-R[a])==2:s+=10000+(300 if A(B[md(a,b)])==2 else 100)
-  p=B[m[0]]
-  if A(p)==1 and (R[m[-1]]==7 if p>0 else R[m[-1]]==0):s+=500
+  p=B[m[0]];s+=500*(A(p)==1 and (R[m[-1]]==7 if p>0 else R[m[-1]]==0))
   return -s
  ms.sort(key=sc);return ms
 def sr(dp,al,be,sd,nc,py):
@@ -75,19 +73,19 @@ def sr(dp,al,be,sd,nc,py):
   ttm=e[3]
   if e[0]>=dp:
    if e[2]==0:return e[1]
-   if e[2]==1:al=max(al,e[1])
-   else:be=min(be,e[1])
+   al,be=(max(al,e[1]),be)if e[2]==1 else(al,min(be,e[1]))
    if al>=be:return e[1]
  best=-10**9;bm=ms[0]
  for idx,m in enumerate(od(ms,ttm)):
   u=ap(m);nnc=0 if cap else nc+1
   if idx==0:v=-sr(dp-1,-be,-al,-sd,nnc,py+1)
   else:
-   v=-sr(dp-1,-al-1,-al,-sd,nnc,py+1)
+   rd=dp-2 if idx>2 and dp>2 and not cap else dp-1
+   v=-sr(rd,-al-1,-al,-sd,nnc,py+1)
    if al<v<be:v=-sr(dp-1,-be,-al,-sd,nnc,py+1)
   un(m,u)
-  if v>best:best=v;bm=m
-  if v>al:al=v
+  if v>best:best,bm=v,m
+  al=max(al,v)
   if al>=be:
    if not cap:HS[m[0]][m[-1]]+=dp*dp
    break
@@ -102,7 +100,7 @@ def ch(ps,lg,pl=0):
  ms=[m for m in gen(sd)if nm(m)in lg]
  if len(ms)<2:return nm(ms[0])if ms else lg[0]
  TT={};HS=[[0]*32 for _ in G];N=0
- BD=(18000 if B.count(0)>21 else 12000)//(1+(pl>80)+(pl>160))
+ BD=(24000 if B.count(0)>21 else 15000)//(1+(pl>80)+(pl>160))
  best=ms[0]
  for dp in range(1,50):
   try:
