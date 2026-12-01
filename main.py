@@ -6,7 +6,7 @@ NM=[chr(97+F[i])+str(R[i]+1) for i in G]
 D=[(1,1),(1,-1),(-1,1),(-1,-1)]
 nb=lambda i,a,b:(R[i]+a)*4+(F[i]+b)//2 if 0<=R[i]+a<8 and 0<=F[i]+b<8 else -1
 ST=[[nb(i,a,b)for a,b in D]for i in G];JP=[[nb(i,2*a,2*b)for a,b in D]for i in G]
-ADV=[6,4,8,14,22,32,45];CB=[2*min(F[i],7-F[i])for i in G]
+ADV=[6,4,8,14,22,34,52];CB=[2*min(F[i],7-F[i])for i in G]
 _r=random.Random(1);Z=[[_r.getrandbits(64)for _ in range(5)]for i in G]
 class X(Exception):pass
 DR={1:(0,1),-1:(2,3)};dr=lambda p:DR.get(p,(0,1,2,3))
@@ -46,11 +46,11 @@ def ev(sd):
   p=B[i]
   if not p:continue
   tot+=1;a=A(p);adv=R[i] if p>0 else 7-R[i]
-  v=100+ADV[adv]+CB[i] if a==1 else 175+CB[i]//2;mb=0
+  v=100+ADV[adv]+CB[i] if a==1 else 175+CB[i];mb=0
   for d in dr(p):
    n=ST[i][d];l=JP[i][d];mb+=(n>=0 and B[n]==0)+2*(l>=0 and B[n]*p<0 and B[l]==0)
   sg=p//a;s+=sg*(v+3*mb);mat+=sg*(100 if a==1 else 175)
- return (s+mat*(24-tot)//24)*sd
+ return (s+mat*(24-tot)//16)*sd
 def od(ms,ttm):
  def sc(m):
   s=HS[m[0]][m[-1]]+1000000*(m==ttm)
@@ -102,7 +102,7 @@ def ch(ps,lg,pl=0):
  ms=[m for m in gen(sd)if nm(m)in lg]
  if len(ms)<2:return nm(ms[0])if ms else lg[0]
  TT={};HS=[[0]*32 for _ in G];N=0
- BD=(18000 if B.count(0)>21 else 11000)//(2 if pl>110 else 1)
+ BD=(18000 if B.count(0)>21 else 12000)//(1+(pl>80)+(pl>160))
  best=ms[0]
  for dp in range(1,50):
   try:
