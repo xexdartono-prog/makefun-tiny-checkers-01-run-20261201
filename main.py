@@ -100,7 +100,7 @@ def ch(ps,lg,pl=0):
  ms=[m for m in gen(sd)if nm(m)in lg]
  if len(ms)<2:return nm(ms[0])if ms else lg[0]
  TT={};HS=[[0]*32 for _ in G];N=0
- BD=(24000 if B.count(0)>21 else 15000)//(1+(pl>80)+(pl>160))
+ BD=(18000 if B.count(0)>21 else 12000)//(1+(pl>80)+(pl>160))
  best=ms[0]
  for dp in range(1,50):
   try:
